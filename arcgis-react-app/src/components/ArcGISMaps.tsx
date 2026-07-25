@@ -6,7 +6,7 @@ import FeatureLayer from "@arcgis/core/layers/FeatureLayer";
 
 import "@arcgis/core/assets/esri/themes/light/main.css";
 
-const SERVICE_URL = "https://311.memphistn.gov/server/rest/services/311/311_Request_Map_PROD/FeatureServer/0";
+const INCIDENT_SERVICE_URL = "https://311.memphistn.gov/server/rest/services/311/311_Request_Map_PROD/FeatureServer/0";
 
 export default function Memphis311Map() {
   const mapDiv = useRef<HTMLDivElement | null>(null);
@@ -16,7 +16,7 @@ export default function Memphis311Map() {
 
     // Create the Memphis 311 incident layer
     const incidentLayer = new FeatureLayer({
-      url: SERVICE_URL,
+      url: INCIDENT_SERVICE_URL,
 
       outFields: [
         "INCIDENT_ID",
